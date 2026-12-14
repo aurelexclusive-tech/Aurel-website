@@ -19,5 +19,4 @@ CUSTOMISATION
 This is an initial launchable visual foundation. It does not include a secure admin dashboard, supplier verification workflow, legal review or booking/payment system.
 
 
-EMAIL ENQUIRY SETUP
-Both website forms are configured to send submissions to aurel.exclusive@gmail.com using FormSubmit (https://formsubmit.co/). On the first test submission, FormSubmit may send an activation email to this inbox. Open that email and click its activation link. Then submit a test enquiry again. Check the inbox and spam folder. Until the address is activated, do not assume enquiries are being delivered. FormSubmit is a third-party service; review its current privacy and terms before collecting sensitive information. Do not ask clients to submit payment-card details or highly sensitive personal information through these forms.
+FORM EMAIL SETUP: Both enquiry forms now POST to FormSubmit at aurel.exclusive@gmail.com. The first submission triggers an activation email. Open that email and confirm the address before expecting ongoing notifications. Test both forms after activation.
