@@ -16,7 +16,5 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isInte
 window.addEventListener("scroll",()=>{const max=document.documentElement.scrollHeight-innerHeight;document.getElementById("progress").style.width=(max>0?scrollY/max*100:0)+"%"},{passive:true});
 document.getElementById("year").textContent=new Date().getFullYear();
 function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),3500)}
-function formText(form,title){const data=new FormData(form);let lines=[title,""];for(const [k,v] of data.entries())if(v.trim())lines.push(k.replace(/^\w/,c=>c.toUpperCase())+": "+v.trim());return lines.join("\n")}
-async function handleForm(form,statusId,title){form.addEventListener("submit",async e=>{e.preventDefault();if(!form.reportValidity())return;const text=formText(form,title);try{await navigator.clipboard.writeText(text);document.getElementById(statusId).textContent="Your enquiry summary has been copied. Paste it into your email or WhatsApp message to send it to AUREL.";toast("Enquiry summary copied — ready to send.");}catch(err){const w=window.open("","_blank");if(w){w.document.write("<pre style='white-space:pre-wrap;font:16px sans-serif;padding:24px'>"+text.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))+"</pre>");}document.getElementById(statusId).textContent="Your enquiry summary is displayed in a new tab. Copy it into your email or WhatsApp message.";}})}
-handleForm(document.getElementById("clientForm"),"clientStatus","AUREL — PRIVATE CLIENT ENQUIRY");
-handleForm(document.getElementById("partnerForm"),"partnerStatus","AUREL — PARTNER INTRODUCTION");
+// Enquiry forms submit securely over HTTPS to FormSubmit, which forwards them to AUREL's Gmail inbox.
+// The recipient must complete FormSubmit's one-time email activation before enquiries are delivered.
